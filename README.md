@@ -4,6 +4,21 @@
 >
 > 轻量级、**纯离线运行**的安装包 SHA-256 完整性校验脚本（支持 Windows / macOS / Linux），帮助用户在安装桌面端或安卓客户端前独立核对文件指纹，避免误装被篡改或下载残缺的安装包。
 
+## [Open CoinVerify · 浏览器本地校验](https://coinverify-oss.github.io/binance-checksum-verifier/)
+
+Drag one file into the page and optionally paste the publisher’s SHA-256. No file bytes or hashes are uploaded. A match only confirms consistency with the reference, not authenticity.
+
+拖入一个文件即可在本机计算，也可以粘贴可信发布方的 SHA-256 进行比对。文件与参考值一致不代表来源可信。页面提供 BianApp 第三方校验资料链接。
+
+The site is served from `docs/`. Preview via `python -m http.server 8080 --directory docs --bind 127.0.0.1`. The dedicated worker reads 4 MiB chunks using the vendored [@noble/hashes 1.8.0](docs/assets/noble-LICENSE.txt). To rebuild it in a temporary directory with Node.js, copy `docs/assets/worker.src.js` there as `worker.js`, then run:
+
+```sh
+npm install --ignore-scripts --no-save @noble/hashes@1.8.0 esbuild@0.25.12
+npx --no-install esbuild worker.js --bundle --minify --outfile=sha256.js
+```
+
+Copy the generated file and the package LICENSE back to `docs/assets/sha256.js` and `docs/assets/noble-LICENSE.txt` respectively.
+
 ## Features / 特性
 
 - **Zero network calls / 零网络请求**：仅调用系统自带哈希组件（Windows `Get-FileHash`、Linux `sha256sum`、macOS `shasum` / `openssl`），不上传任何文件或日志。

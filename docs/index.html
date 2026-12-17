@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SHA-256 文件校验工具 · CoinVerify</title>
+<meta name="description" content="在浏览器本地分块计算文件 SHA-256，核对 APK、EXE、DMG 和其他文件。支持拖放与哈希比对，无需上传。">
+<link rel="canonical" href="https://coinverify-oss.github.io/binance-checksum-verifier/">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><img src="assets/mark.svg" width="36" height="36" alt="">CoinVerify</a>
+<div class="links"><button id="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>EN</span></button>
+<a href="https://github.com/coinverify-oss/binance-checksum-verifier" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="tag"><i></i><span data-en="LOCAL PROCESSING">本地计算</span></div>
+<h1>SHA-256 <span data-en="File Verifier">文件校验</span></h1>
+<p data-en="Check a file against a trusted hash. Your file stays on this device.">用可信的 SHA-256 值核对文件，整个过程无需上传。</p></div>
+<img src="assets/chip.svg" alt="" width="290" height="180">
+</section>
+<div class="panel">
+<div class="cols">
+<section>
+<h2><b>01</b><span data-en="Select a file">选择文件</span></h2>
+<input id="file" type="file" hidden>
+<button id="drop" type="button">
+<svg class="fileicon" viewBox="0 0 80 80" aria-hidden="true"><g fill="#c2e9df" stroke="#197b68" stroke-width="2"><rect x="16" y="16" width="41" height="52" rx="6" transform="rotate(-12 37 42)"/><path fill="white" d="M30 8h22l14 14v35q0 6-6 6H30q-6 0-6-6V14q0-6 6-6Z"/><path d="M52 8v10q0 4 4 4h10M33 31h23M33 39h15"/></g><circle cx="57" cy="58" r="15" fill="#087b64"/><path d="m50 58 5 5 9-10" stroke="white" stroke-width="3"/></svg>
+<strong id="filename" data-en="Drop a file here">拖放文件到这里</strong>
+<small id="size" data-en="APK, EXE, DMG or any other format">支持 APK、EXE、DMG 等任意格式</small>
+<span class="primary" id="choose" data-en="Browse files">选择本地文件</span>
+</button>
+<div class="under"><button id="example" data-en="Try an example">试用示例文件</button><button id="clear" data-en="Reset">重置</button></div>
+</section>
+<section class="results">
+<h2><b>02</b><span data-en="Compare hashes">核对校验值</span></h2>
+<label for="expected"><span data-en="Expected SHA-256">参考 SHA-256</span><small data-en="Optional">选填</small></label>
+<textarea id="expected" rows="3" spellcheck="false" autocapitalize="off" placeholder="粘贴发布方提供的 64 位十六进制值"></textarea>
+<div class="line"><label for="hash" data-en="File SHA-256">文件 SHA-256</label><button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span data-en="Copy">复制</span></button></div>
+<textarea id="hash" rows="3" readonly placeholder="选择文件后自动计算"></textarea>
+<progress id="progress" max="100" value="0" hidden></progress>
+<div id="status" role="status"></div>
+</section></div>
+<div class="ref"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+<div><strong data-en="Installer versions and SHA-256 values">安装包版本与 SHA-256 参考值</strong><small data-en="Third-party site with referral links. Check with the publisher.">第三方站点含推广链接，请向软件发布方核实参考值。</small></div>
+<a href="https://bianapp.org/verify" rel="noopener" target="_blank" data-en="Visit BianApp ↗">查看 BianApp 校验中心 ↗</a></div></div>
+<section class="notes">
+<details><summary data-en="What does a match mean?">校验值一致就代表文件安全吗？</summary><p data-en="A match only ties the file to that digest. A malicious source could replace both. Check the exact release, distribution channel and publisher signature independently.">一致只说明文件符合给定的指纹。若文件和参考值都被替换，仍然可能匹配。请通过独立可信渠道核对版本、分发渠道和发布者签名。</p></details>
+<details><summary data-en="What if the hashes differ?">校验值不一致怎么办？</summary><p data-en="Pause installation. Check the version, architecture and download status. Confirm the digest with the publisher before trying again.">请暂停安装。核对版本、系统架构和下载完整性，通过软件发布方确认参考值后重新校验。</p></details>
+<details><summary data-en="How does local processing work?">文件如何在本地处理？</summary><p data-en="Your browser reads the file in chunks using a worker. No file data or digest is sent to a server. The example uses the three bytes abc.">浏览器在后台分块读取文件，不向服务器发送文件内容或校验值。示例仅包含 abc 三个字节，使用已知的 SHA-256 值演示比对。</p></details>
+</section>
+<footer>CoinVerify <span data-en="Independent open-source tool. Not affiliated with Binance.">独立开源工具，与币安无官方关联。</span><a href="assets/noble-LICENSE.txt">MIT</a></footer>
+<noscript>请启用 JavaScript 进行本地校验。 Enable JavaScript to verify files locally.</noscript>
+</main></body></html>
